@@ -2,55 +2,36 @@ import chat from "../services/chat.service.js";
 import roommates from "../services/roommate.service.js";
 import posts from "../services/post.service.js";
 
+export default {
+  startChat: async (req, res) =>
+    res.status(201).json(await chat.start(req.body, req.user)),
+  conversations: async (req, res) => res.json(await chat.list(req.user)),
 
-    const startChat = async (req, res) => {
-        res.status(201).json(await chat.start(req.body, req.user));
-    };
+  messages: async (req, res) =>
+    res.json(await chat.messages(req.params.id, req.query, req.user)),
 
-   const conversations = async (req, res) => {
-        res.json(await chat.list(req.user));
-    };
+  sendMessage: async (req, res) =>
+    res
+      .status(201)
+      .json(await chat.send(req.params.id, req.body.text, req.user)),
 
-   const messages = async (req, res) => {
-    res.json(await chat.messages(req.params.id, req.query, req.user));
-   };
+  myRoommateProfile: async (req, res) =>
+    res.json(await roommates.mine(req.user)),
 
-   const sendMessage = async (req, res) => {
-    res.status(201).json(await chat.send(req.params.id, req.body.text, req.user));
-   };
+  saveRoommateProfile: async (req, res) =>
+    res.json(await roommates.save(req.body, req.user)),
 
-    const myRoommateProfile = async (req, res) => {
-        res.json(await roommates.mine(req.user));
-    };
+  matches: async (req, res) => res.json(await roommates.matches(req.user)),
 
-    const saveRoommateProfile = async (req, res) => {
-        res.json(await roommates.save(req.body, req.user));
-    };
-    
-    const matches = async (req, res) => {
-        res.json(await roommates.matches(req.user));
-    };
+  listPosts: async (req, res) => res.json(await posts.list(req.query)),
 
-    const listPosts = async (req, res) => {
-        res.json(await posts.list(req.query));
-    };
+  getPost: async (req, res) => res.json(await posts.getBySlug(req.params.slug)),
 
-    const getPost = async (req, res) => {
-        res.json(await posts.getBySlug(req.params.slug));
-    };
+  createPost: async (req, res) =>
+    res.status(201).json(await posts.create(req.body, req.file, req.user)),
 
-    const createPost = async (req, res) => {
-        res.status(201).json(await posts.create(req.body, req.file, req.user));
-    };
+  updatePost: async (req, res) =>
+    res.json(await posts.update(req.params.id, req.body, req.file)),
 
-    const updatePost = async (req, res) => {
-        res.json(await posts.update(req.params.id, req.body, req.file));
-    };
-
-    const removePost = async (req, res) => {
-        res.json(await posts.remove(req.params.id));
-    };
-
-    export default{startChat, conversations, messages, sendMessage, myRoommateProfile, saveRoommateProfile,
-        matches, listPosts, getPost, createPost, updatePost, removePost
-    };
+  removePost: async (req, res) => res.json(await posts.remove(req.params.id)),
+};
