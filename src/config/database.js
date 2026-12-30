@@ -3,7 +3,6 @@ import config from "./config.js";
 
 let connection = null;
 
-// Cached so it is safe to call on every request (serverless) and at startup.
 function connectDB() {
     if (!connection) {
         connection = mongoose
@@ -13,7 +12,7 @@ function connectDB() {
                 return m;
             })
             .catch((err) => {
-                connection = null; // allow a retry on the next call
+                connection = null; 
                 throw err;
             });
     }
