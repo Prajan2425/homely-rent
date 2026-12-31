@@ -40,7 +40,7 @@ const config = {
     emailFrom: env.EMAIL_FROM || "onboarding@resend.dev",
 };
 
-// ---- Fail fast on bad configuration ----
+
 const required = {
     MONGODB_URL: config.mongodbURL,
     JWT_SECRET: config.jwtSecret,
